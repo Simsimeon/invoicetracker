@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+html, body {
+  @apply transition-colors duration-300;
+}
+
+@layer utilities {
+  @keyframes slide-in {
+    from {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  .animate-slide-in {
+    animation: slide-in 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+}
+
+html {
+  transition: background-color 0.3s ease;
+}
+
+body {
+  @apply antialiased bg-[#F8F9FD] text-gray-900 transition-colors duration-300;
+}
+
+.dark body {
+  @apply bg-[#141625] text-white;
+}
+
+/* Custom Scrollbar for Dark Mode */
+.dark ::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #141625;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #252945;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #373B53;
+}
+
+/* React Datepicker Dark Mode Overrides */
+.dark .react-datepicker {
+  background-color: #1E2139 !important;
+  border-color: #252945 !important;
+  color: white !important;
+}
+
+.dark .react-datepicker__header {
+  background-color: #1E2139 !important;
+  border-bottom-color: #252945 !important;
+}
+
+.dark .react-datepicker__current-month,
+.dark .react-datepicker__day-name,
+.dark .react-datepicker__day {
+  color: white !important;
+}
+
+.dark .react-datepicker__day:hover {
+  background-color: #7C5DFA !important;
+}
+
+.dark .react-datepicker__day--selected {
+  background-color: #7C5DFA !important;
+  color: white !important;
+}
+
+.dark .react-datepicker__day--keyboard-selected {
+  background-color: rgba(124, 93, 250, 0.5) !important;
+}
+
+.dark .react-datepicker__navigation-icon::before {
+  border-color: white !important;
+}
