@@ -59,12 +59,6 @@ const Invoice = () => {
                 onClose={() => setIsModalOpen(false)}
             />
 
-            <button
-                onClick={clearInvoices}
-                className="text-xs text-gray-400 hover:text-rose-500 transition-colors"
-            >
-                Clear Invoices
-            </button>
         </div>
     )
 }
